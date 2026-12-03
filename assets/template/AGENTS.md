@@ -211,7 +211,7 @@ reuse or extend it. If you create a new one, add a row here in the same change.
 
 `Kind` is one of `ui` (primitive), `layout` (structural), `app` (user-facing),
 `admin` (admin-only, import-fenced). `Tags` are comma-separated, used by
-`find-component.sh` for fuzzy matching.
+`find-component.mjs` for fuzzy matching.
 
 <!-- component-registry:start -->
 

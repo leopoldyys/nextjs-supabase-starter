@@ -1,10 +1,10 @@
 # Normalize all text to LF on commit and checkout.
 # This must exist BEFORE the first commit, otherwise every clone of this
-# repo ships CRLF line endings and all scripts/*.sh fail with:
-#   bash: ./scripts/find-component.sh: /usr/bin/env: bad interpreter
+# repo ships CRLF line endings, which breaks any bash-invoked script with:
+#   bash: ./scripts/<name>.sh: /usr/bin/env: bad interpreter
 * text=auto eol=lf
 
-# Shell scripts are executed by bash and MUST be LF, on every platform.
+# Executable scripts MUST be LF, on every platform.
 *.sh     text eol=lf
 *.mjs    text eol=lf
 *.js     text eol=lf

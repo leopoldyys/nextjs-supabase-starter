@@ -29,14 +29,15 @@ Initial release.
   from a single `next.config.ts` with a narrow `BUILD_TARGET` switch.
 - Optional SaaS mode adding `organizations`, `memberships`, tenant-scoped RLS,
   and a super-admin platform area.
-- Enforcement scripts: `find-component.sh`, `check-design.sh`,
-  `check-isolation.sh`, `verify-project.mjs`.
+- Enforcement scripts: `find-component.mjs`, `check-design.mjs`,
+  `check-isolation.mjs`, `verify-project.mjs`.
 - Three install channels from one repository root: manual clone,
   `npx skills add`, and the Claude Code plugin marketplace manifest.
 
 ### Known limitations
 - No CI workflow yet; template drift is caught by the `version-support.md`
-  last-verified date and manual re-runs.
+  last-verified date and manual re-runs. The planned fix is a weekly
+  `verify-project.mjs` matrix across all three targets (see README → Roadmap).
 - Verification stamp is authoritative for **one** deployment target at a time.
 - Cloudflare target does not support ISR without additional bindings, and image
   optimization is disabled by default.

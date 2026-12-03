@@ -11,7 +11,7 @@ import type { Database } from "@/types/database";
  * `supabase/migrations/0002_policies.sql` instead, which re-verify the caller's
  * own role rather than trusting whoever holds the key.
  *
- * `scripts/check-isolation.sh` fails the build if this is imported from a
+ * `scripts/check-isolation.mjs` fails the build if this is imported from a
  * Client Component or from anything under `src/app/(marketing)` or
  * `src/app/(protected)`.
  */

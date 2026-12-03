@@ -15,7 +15,7 @@ import type { AppRole } from "@/types/database";
  *
  * Therefore: EVERY `"use server"` export in an admin path must call
  * `requireRole(...)` (or `requireSuperAdmin()`) as its first statement.
- * `scripts/check-isolation.sh` fails the build if one does not.
+ * `scripts/check-isolation.mjs` fails the build if one does not.
  *
  * Even then, RLS is the real boundary. These guards exist to give a correct
  * 404 and to keep privileged queries out of the render path — they are not a

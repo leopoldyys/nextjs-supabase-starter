@@ -1,6 +1,6 @@
 # Installing and using this skill
 
-For students setting this up on their own machine. About 15 minutes, most of it
+For anyone setting this up on their own machine. About 15 minutes, most of it
 waiting for `pnpm install`.
 
 If you get stuck, jump to [Troubleshooting](#troubleshooting) — the errors there
@@ -234,8 +234,8 @@ been compiled into a browser bundle, so treat it as leaked.
 
 - Check the project is not paused (free-tier projects pause when idle).
 - Check the URL has no trailing slash and starts with `https://`.
-- On a school network, outbound requests may be blocked — try a phone hotspot to
-  confirm.
+- On a restricted network, outbound requests may be blocked — try a phone hotspot
+  to confirm.
 
 ### Signup succeeds but I land back on `/login`
 
@@ -267,9 +267,9 @@ More, with exact error strings: `references/troubleshooting.md` in the skill.
 
 ---
 
-## For the instructor
+## Publishing your own copy
 
-### Publish once, then hand out the URL
+### Publish once, then share the URL
 
 1. Replace `leopoldyys` in four files: `README.md`, `docs/INSTALL.md`,
    `assets/template/README.md`, `.claude-plugin/plugin.json`,
@@ -286,32 +286,32 @@ More, with exact error strings: `references/troubleshooting.md` in the skill.
    ```
 2. Push to GitHub. Make it **public** — `npx skills add` and the plugin
    marketplace both need to clone it anonymously.
-3. Give students the repo URL. That is the whole distribution step.
+3. Share the repo URL. That is the whole distribution step.
 
-### What to expect in class
+### What to expect on first run
 
-- **First `pnpm install` takes 1–2 minutes.** Do it before the session, or warn
-  them.
-- **Supabase signup is the slowest step** and the most likely to fail on school
-  wifi. Have a couple of pre-made projects, or pair students up.
-- **The 404-not-403 behaviour confuses everyone once.** Say it out loud before
-  they hit it.
-- **Students will try to create a new Button.** The `pnpm find` habit is the one
-  worth grading — it is the skill's actual teaching point.
+- **First `pnpm install` takes 1–2 minutes.** Run it ahead of time, or say so up
+  front.
+- **Supabase signup is the slowest step** and the most likely to fail on a
+  restricted network. Have a couple of pre-made projects on hand.
+- **The 404-not-403 behaviour surprises everyone once.** Call it out before it
+  is hit.
+- **The first instinct is to create a new Button.** The `pnpm find` habit is the
+  one worth reinforcing — it is the skill's actual point.
 
-### Grading the output
+### Reviewing the output
 
 Every generated project self-documents. Useful checks:
 
 | Check | Where |
 | --- | --- |
-| Did they keep the design tokens? | `pnpm lint:design` |
-| Did they keep admin code isolated? | `pnpm lint:isolation` |
+| Are the design tokens intact? | `pnpm lint:design` |
+| Is admin code still isolated? | `pnpm lint:isolation` |
 | Is the change log real? | `AGENTS.md` §11 |
-| Did they actually build it? | `AGENTS.md` §12 `status:` and `target:` |
-| Did they reuse components? | `AGENTS.md` §8 row count vs. `src/components` file count |
+| Was it actually built? | `AGENTS.md` §12 `status:` and `target:` |
+| Were components reused? | `AGENTS.md` §8 row count vs. `src/components` file count |
 
-A student who added three components and three registry rows learned the point. A
-student who added three components and no rows did not — and the tooling will not
+Adding three components *and* three registry rows means the point landed. Adding
+three components and no rows means it did not — and the tooling will not
 catch that for you, because a stale registry is a documentation failure, not a
 build failure.

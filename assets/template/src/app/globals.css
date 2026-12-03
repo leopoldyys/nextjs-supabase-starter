@@ -10,7 +10,7 @@
  *    is allowed to live.
  *
  * Everything else (components, layouts, charts) must consume a semantic token
- * from section 3. `scripts/check-design.sh` fails the build on a raw hex,
+ * from section 3. `scripts/check-design.mjs` fails the build on a raw hex,
  * an `rgb()`, a Tailwind palette class (`bg-blue-500`), or an arbitrary value
  * (`text-[#0F2A5C]`) outside this file.
  *

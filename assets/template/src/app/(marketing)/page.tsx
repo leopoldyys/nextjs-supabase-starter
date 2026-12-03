@@ -16,7 +16,7 @@ import { Separator } from "@/components/ui/separator";
 
 /**
  * Homepage. Fully static — no session read, no database call, no dynamic API.
- * Every colour comes from a semantic token; `check-design.sh` fails the build
+ * Every colour comes from a semantic token; `check-design.mjs` fails the build
  * if that stops being true.
  */
 

@@ -17,7 +17,7 @@ import { createClient } from "@/lib/supabase/server";
  * guard were only in the layout, `changeUserRole` would be callable by a plain
  * user.
  *
- * `scripts/check-isolation.sh` fails the build when an exported server action in
+ * `scripts/check-isolation.mjs` fails the build when an exported server action in
  * an admin path does not call a guard near the top. Do not work around it.
  * ─────────────────────────────────────────────────────────────────────────────
  */

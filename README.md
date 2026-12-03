@@ -62,7 +62,7 @@ The skill interviews you for the project name, Supabase mode (cloud /
 self-hosted / local), whether you need multi-tenancy, and your deploy targets,
 then scaffolds and verifies.
 
-Full step-by-step for students: [`docs/INSTALL.md`](./docs/INSTALL.md).
+Full step-by-step walkthrough: [`docs/INSTALL.md`](./docs/INSTALL.md).
 
 ## What makes it different
 
@@ -121,6 +121,15 @@ The first account is a normal `user`. Promote yourself once — the statement is
   the others.
 - No CI in this repo yet; template drift is caught by the last-verified date in
   `references/version-support.md`.
+
+## Roadmap
+
+- **CI matrix.** A weekly workflow running `verify-project.mjs` against all three
+  targets — `vercel`, `coolify`, `cloudflare` — is the real fix for template rot.
+  It turns the last-verified date in `references/version-support.md` from
+  something remembered into something enforced.
+- **Dependency refresh.** The tested tuple in `references/version-support.md` is
+  re-verified by hand today; the matrix above should drive it.
 
 ## Documentation
 
