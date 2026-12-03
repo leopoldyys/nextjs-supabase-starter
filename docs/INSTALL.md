@@ -44,11 +44,13 @@ Pick **one** of these. All three install the same thing.
 ### Option A — one command (recommended)
 
 ```bash
-npx skills add leopoldyys/nextjs-supabase-starter
+npx skills add leopoldyys/nextjs-supabase-starter --global --yes
 ```
 
 The CLI detects which agent you have and writes the skill to the right place. If
-it asks which agent, pick yours.
+it asks which agent, pick yours. Keep `--global --yes` if you are pasting this
+into an agent rather than typing it: without them the CLI waits on an
+interactive project/global prompt and the run hangs.
 
 ### Option B — Claude Code plugin marketplace
 

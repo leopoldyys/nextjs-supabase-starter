@@ -24,6 +24,14 @@ build.
 
 ## Install
 
+The fastest path is to hand one line to your coding agent:
+
+> Install this skill globally:
+> `npx skills add leopoldyys/nextjs-supabase-starter --global --yes`
+
+That works in any agent that can run a command. The three channels below do the
+same thing by hand — pick one.
+
 ### Claude Code — plugin marketplace
 
 ```
@@ -31,17 +39,20 @@ build.
 /plugin install nextjs-supabase-starter@leopoldyys-skills
 ```
 
-The `@leopoldyys-skills` suffix is the marketplace name declared in
-`.claude-plugin/marketplace.json` — without it the install command cannot resolve
-which marketplace the plugin belongs to.
+These are slash commands, so they have to be typed in Claude Code rather than
+handed to an agent. The `@leopoldyys-skills` suffix is the marketplace name
+declared in `.claude-plugin/marketplace.json` — without it the install command
+cannot resolve which marketplace the plugin belongs to.
 
 ### Skills CLI
 
 ```bash
-npx skills add leopoldyys/nextjs-supabase-starter
+npx skills add leopoldyys/nextjs-supabase-starter --global --yes
 ```
 
 Auto-detects the installed agent and writes the skill to the right location.
+`--global --yes` matters: without them the CLI stops at an interactive
+project/global prompt, which blocks any non-interactive run.
 
 ### Manual
 
