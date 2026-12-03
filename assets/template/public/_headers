@@ -1,0 +1,10 @@
+# Cloudflare Workers static-asset headers.
+# Applied to files under /public only — Next.js route handlers set their own.
+# Docs: https://developers.cloudflare.com/workers/static-assets/headers/
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable

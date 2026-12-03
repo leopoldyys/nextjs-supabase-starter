@@ -1,0 +1,9 @@
+node_modules
+.next
+.open-next
+pnpm-lock.yaml
+next-env.d.ts
+cloudflare-env.d.ts
+src/types/database.ts
+AGENTS.md
+CHANGELOG.md

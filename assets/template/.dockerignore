@@ -1,0 +1,23 @@
+node_modules
+.next
+.open-next
+.git
+.gitignore
+.turbo
+coverage
+
+# Never ship secrets into an image layer
+.env
+.env.*
+!.env.example
+!.dev.vars.example
+.dev.vars
+
+# Docs and editor cruft do not affect the build
+README.md
+AGENTS.md
+CHANGELOG.md
+.github
+.vscode
+.idea
+*.log

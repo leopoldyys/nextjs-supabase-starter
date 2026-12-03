@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+.next/
+.open-next/
+out/
+dist/
+.turbo/
+*.tsbuildinfo
+next-env.d.ts
+
+# Deployment artifacts
+.vercel/
+.wrangler/
+cloudflare-env.d.ts
+.dev.vars
+
+# Secrets — never commit real credentials
+.env
+.env.local
+.env.*.local
+!.env.example
+!.dev.vars.example
+
+# Coverage / logs
+coverage/
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp

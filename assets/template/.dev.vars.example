@@ -1,0 +1,11 @@
+# Local Cloudflare Workers secrets for `wrangler dev` / `pnpm cf:preview`.
+# Mirrors .env.example but is read by the Workers runtime, not by Next.js.
+# Gitignored. Populate the same Supabase values you put in .env.local.
+#
+# In production use `wrangler secret put <NAME>` — never commit these.
+
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_ANON_KEY=
+SUPABASE_SERVICE_ROLE_KEY=
+NEXT_PUBLIC_APP_NAME="__PROJECT_NAME__"
+NEXT_PUBLIC_SITE_URL=http://localhost:3000

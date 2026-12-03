@@ -1,0 +1,27 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "__PROJECT_SLUG__",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+
+  // nodejs_compat is mandatory: Next.js server code and @supabase/ssr both
+  // reach for Node built-ins. Without it the Worker fails at boot, not at
+  // build, so `build:cf` succeeding proves nothing.
+  "compatibility_flags": ["nodejs_compat"],
+
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+
+  "observability": {
+    "enabled": true
+  }
+
+  // NOT configured on purpose:
+  //   - "routes" / "custom_domain": set these when you actually deploy.
+  //   - "vars": secrets belong in `wrangler secret put`, never in this file,
+  //     because wrangler.jsonc is committed.
+  //   - R2 / D1 / KV bindings: add only alongside an incremental cache in
+  //     open-next.config.ts, see that file's comment.
+}

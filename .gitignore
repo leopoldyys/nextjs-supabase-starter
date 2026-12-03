@@ -1,0 +1,51 @@
+# Editor/agent session state — belongs to the workspace, not to the repository.
+# This directory sits at the repo root when the skill is developed inside a
+# WorkBuddy space, and must never be published.
+.workbuddy-ai/
+
+# Dependencies
+node_modules/
+.pnpm-store/
+.pnp.*
+
+# Build output
+.next/
+.open-next/
+out/
+dist/
+build/
+.turbo/
+*.tsbuildinfo
+next-env.d.ts
+
+# Deployment artifacts
+.vercel/
+.wrangler/
+cloudflare-env.d.ts
+.dev.vars
+
+# Secrets — never commit real credentials
+.env
+.env.local
+.env.*.local
+!.env.example
+!.dev.vars.example
+
+# Test / coverage
+coverage/
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp

@@ -1,2 +1,30 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Normalize all text to LF on commit and checkout.
+# This must exist BEFORE the first commit, otherwise every clone of this
+# repo ships CRLF line endings and all scripts/*.sh fail with:
+#   bash: ./scripts/find-component.sh: /usr/bin/env: bad interpreter
+* text=auto eol=lf
+
+# Shell scripts are executed by bash and MUST be LF, on every platform.
+*.sh     text eol=lf
+*.mjs    text eol=lf
+*.js     text eol=lf
+*.ts     text eol=lf
+*.tsx    text eol=lf
+*.json   text eol=lf
+*.jsonc  text eol=lf
+*.md     text eol=lf
+*.sql    text eol=lf
+*.toml   text eol=lf
+*.yml    text eol=lf
+*.yaml   text eol=lf
+Dockerfile text eol=lf
+
+# Binary assets
+*.png    binary
+*.jpg    binary
+*.jpeg   binary
+*.gif    binary
+*.ico    binary
+*.webp   binary
+*.woff   binary
+*.woff2  binary

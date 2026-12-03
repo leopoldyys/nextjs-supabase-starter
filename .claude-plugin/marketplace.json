@@ -1,0 +1,21 @@
+{
+  "name": "leopoldyys-skills",
+  "owner": {
+    "name": "Ying Yard Sang",
+    "url": "https://github.com/leopoldyys"
+  },
+  "metadata": {
+    "description": "Agent skills for scaffolding and maintaining Next.js + Supabase applications.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "nextjs-supabase-starter",
+      "source": "./",
+      "description": "Scaffolds a Next.js 16 + Supabase project with AGENTS.md first, role-gated dashboards, four-layer authorization, and three deployment targets.",
+      "version": "0.1.0",
+      "category": "development",
+      "tags": ["nextjs", "supabase", "scaffold", "rbac"]
+    }
+  ]
+}

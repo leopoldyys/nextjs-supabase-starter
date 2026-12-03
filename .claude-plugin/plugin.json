@@ -1,0 +1,21 @@
+{
+  "name": "nextjs-supabase-starter",
+  "version": "0.1.0",
+  "description": "Scaffolds a Next.js 16 + React 19 + shadcn/ui + Supabase project with AGENTS.md as the source of truth, role-gated dashboards, four-layer authorization, and Vercel/Coolify/Cloudflare deployment.",
+  "author": {
+    "name": "Ying Yard Sang"
+  },
+  "homepage": "https://github.com/leopoldyys/nextjs-supabase-starter",
+  "repository": "https://github.com/leopoldyys/nextjs-supabase-starter",
+  "license": "MIT",
+  "keywords": [
+    "nextjs",
+    "supabase",
+    "shadcn",
+    "scaffold",
+    "starter",
+    "agents-md",
+    "rbac",
+    "tailwind"
+  ]
+}

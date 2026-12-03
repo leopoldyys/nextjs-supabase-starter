@@ -1,0 +1,267 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Class-based dark mode. `next-themes` is not used; see src/app/layout.tsx for
+   the blocking script that sets `.dark` before first paint. */
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================================================
+ * 1. BRAND RAMP — the only place in this codebase where a raw colour literal
+ *    is allowed to live.
+ *
+ * Everything else (components, layouts, charts) must consume a semantic token
+ * from section 3. `scripts/check-design.sh` fails the build on a raw hex,
+ * an `rgb()`, a Tailwind palette class (`bg-blue-500`), or an arbitrary value
+ * (`text-[#0F2A5C]`) outside this file.
+ *
+ * Navy. Converted from the design hex values to OKLCH so lightness steps are
+ * perceptually even; the hex is kept in a comment for designers.
+ *
+ * Contrast (WCAG AA), measured against the pairs actually used:
+ *   white        on brand-800 ... 13.94  (primary button, light)
+ *   brand-950    on brand-50  ... 17.95  (body on muted, light)
+ *   brand-950    on white     ... 19.46  (body, light)
+ *   brand-300    on #060E1C   ...  8.58  (primary, dark)
+ *   brand-950    on brand-300 ...  8.65  (primary-foreground, dark)
+ *   brand-900    on #FAFBFD   ... 16.78  (sidebar text, light)
+ * ==========================================================================*/
+@theme {
+  --color-brand-50: oklch(0.9718 0.0091 258.34); /* #F2F6FC */
+  --color-brand-100: oklch(0.9347 0.0225 260.72); /* #E1EAF9 */
+  --color-brand-200: oklch(0.8619 0.0454 258.76); /* #C0D3F0 */
+  --color-brand-300: oklch(0.7474 0.0843 260.96); /* #8FAEE3 */
+  --color-brand-400: oklch(0.6264 0.1218 259.29); /* #5A88D1 */
+  --color-brand-500: oklch(0.4998 0.1519 260.17); /* #2A5FB8 */
+  --color-brand-600: oklch(0.4284 0.1372 260.59); /* #1E4B99 */
+  --color-brand-700: oklch(0.3625 0.117 260.89); /* #163A7A */
+  --color-brand-800: oklch(0.2971 0.0957 261.37); /* #0F2A5C */
+  --color-brand-900: oklch(0.2195 0.0538 259.03); /* #0A1A33 */
+  --color-brand-950: oklch(0.1583 0.0311 257.54); /* #050D1A */
+
+  --radius: 0.625rem;
+}
+
+/* ============================================================================
+ * 2. SEMANTIC TOKENS
+ *    Names follow the shadcn/ui contract so generated components drop in
+ *    without restyling. Values point at the brand ramp, never at literals
+ *    (except neutrals, which have no brand equivalent).
+ * ==========================================================================*/
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: var(--color-brand-950);
+
+  --card: oklch(1 0 0);
+  --card-foreground: var(--color-brand-950);
+
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--color-brand-950);
+
+  --primary: var(--color-brand-800);
+  --primary-foreground: oklch(1 0 0);
+
+  --secondary: var(--color-brand-100);
+  --secondary-foreground: var(--color-brand-900);
+
+  --muted: var(--color-brand-50);
+  --muted-foreground: oklch(0.48 0.025 260);
+
+  --accent: var(--color-brand-100);
+  --accent-foreground: var(--color-brand-900);
+
+  --destructive: oklch(0.5054 0.1905 27.52); /* #B91C1C */
+  --destructive-foreground: oklch(1 0 0);
+
+  --success: oklch(0.5273 0.1371 150.07); /* #15803D */
+  --success-foreground: oklch(1 0 0);
+
+  --warning: oklch(0.5553 0.1455 49); /* #B45309 */
+  --warning-foreground: oklch(1 0 0);
+
+  --border: oklch(0.9288 0.0126 255.51); /* #E2E8F0 */
+  --input: oklch(0.9288 0.0126 255.51);
+  --ring: var(--color-brand-500);
+
+  --chart-1: var(--color-brand-500);
+  --chart-2: var(--color-brand-300);
+  --chart-3: oklch(0.5198 0.0936 223.13); /* #0E7490 */
+  --chart-4: oklch(0.5553 0.1455 49); /* #B45309 */
+  --chart-5: oklch(0.4955 0.2369 301.92); /* #7E22CE */
+
+  --sidebar: oklch(0.9879 0.0029 264.54); /* #FAFBFD */
+  --sidebar-foreground: var(--color-brand-900);
+  --sidebar-primary: var(--color-brand-800);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: var(--color-brand-100);
+  --sidebar-accent-foreground: var(--color-brand-900);
+  --sidebar-border: oklch(0.9288 0.0126 255.51);
+  --sidebar-ring: var(--color-brand-500);
+}
+
+.dark {
+  --background: oklch(0.1639 0.0325 259.72); /* #060E1C */
+  --foreground: oklch(0.9472 0.0137 258.35); /* #E8EEF7 */
+
+  --card: oklch(0.205 0.038 259);
+  --card-foreground: oklch(0.9472 0.0137 258.35);
+
+  --popover: oklch(0.205 0.038 259);
+  --popover-foreground: oklch(0.9472 0.0137 258.35);
+
+  /* Primary inverts: brand-300 is the only ramp step that clears AA on a
+     near-black background. Do not "simplify" this back to brand-800. */
+  --primary: var(--color-brand-300);
+  --primary-foreground: var(--color-brand-950);
+
+  --secondary: oklch(0.26 0.04 259);
+  --secondary-foreground: oklch(0.9472 0.0137 258.35);
+
+  --muted: oklch(0.2217 0.0412 259.27); /* #0F1B2E */
+  --muted-foreground: oklch(0.7 0.02 258);
+
+  --accent: oklch(0.2854 0.0522 260.88); /* #1B2A44 */
+  --accent-foreground: oklch(0.9472 0.0137 258.35);
+
+  --destructive: oklch(0.62 0.18 25);
+  --destructive-foreground: oklch(0.1583 0.0311 257.54);
+
+  --success: oklch(0.7 0.15 150);
+  --success-foreground: oklch(0.1583 0.0311 257.54);
+
+  --warning: oklch(0.75 0.14 60);
+  --warning-foreground: oklch(0.1583 0.0311 257.54);
+
+  --border: oklch(0.2854 0.0522 260.88);
+  --input: oklch(0.2854 0.0522 260.88);
+  --ring: var(--color-brand-400);
+
+  --chart-1: var(--color-brand-300);
+  --chart-2: var(--color-brand-400);
+  --chart-3: oklch(0.65 0.1 223.13);
+  --chart-4: oklch(0.75 0.14 60);
+  --chart-5: oklch(0.65 0.2 301.92);
+
+  --sidebar: oklch(0.18 0.0309 255.2); /* #08121F */
+  --sidebar-foreground: oklch(0.9472 0.0137 258.35);
+  --sidebar-primary: var(--color-brand-300);
+  --sidebar-primary-foreground: var(--color-brand-950);
+  --sidebar-accent: oklch(0.2854 0.0522 260.88);
+  --sidebar-accent-foreground: oklch(0.9472 0.0137 258.35);
+  --sidebar-border: oklch(0.2854 0.0522 260.88);
+  --sidebar-ring: var(--color-brand-400);
+}
+
+/* ============================================================================
+ * 3. THEME BINDING
+ *    `inline` makes the generated utility emit `var(--primary)` rather than a
+ *    resolved copy, which is what lets `.dark` re-point a token at runtime
+ *    without rebuilding CSS.
+ * ==========================================================================*/
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Typography. `--font-inter` is injected by next/font on <html>.
+     The fallback stack matters: it is what renders during the swap window. */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 10px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Keyboard focus must always be visible — this is an accessibility floor,
+     not decoration. Never remove it in a component. */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+
+  ::selection {
+    @apply bg-primary/15 text-foreground;
+  }
+}
+
+@layer utilities {
+  /* Shared page gutter. Every top-level section uses this so vertical rhythm
+     stays consistent across marketing and app surfaces. */
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Soft navy wash used behind hero sections. Built from the brand token so it
+     follows the theme instead of hardcoding a gradient stop. */
+  .surface-hero {
+    background-image: radial-gradient(
+      ellipse 80% 60% at 50% -10%,
+      color-mix(in oklab, var(--primary) 12%, transparent),
+      transparent
+    );
+  }
+}

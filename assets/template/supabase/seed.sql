@@ -1,0 +1,46 @@
+-- ============================================================================
+-- seed.sql — local development only. Never run against a hosted database.
+--
+-- IMPORTANT: this file does NOT create users. Supabase Auth owns auth.users,
+-- and inserting into it directly bypasses the auth schema's own invariants.
+-- Create your account through /signup in the app instead, then promote it with
+-- the snippet at the bottom of this file.
+-- ============================================================================
+
+-- ---------------------------------------------------------------------------
+-- Optional demo rows. Safe to delete.
+-- ---------------------------------------------------------------------------
+
+-- Example: give every existing user a display name if the trigger left one
+-- blank. Uncomment to try it.
+--
+-- update public.profiles p
+--    set full_name = initcap(split_part(u.email, '@', 1))
+--   from auth.users u
+--  where u.id = p.id
+--    and p.full_name is null;
+
+-- ============================================================================
+-- PROMOTE YOUR FIRST ADMIN
+--
+-- There is no automatic admin. Every signup gets role 'user' — by design, so
+-- that no email allow-list can silently grant privilege. Run this ONCE after
+-- you have created your own account through the signup form.
+--
+--   Local        : supabase db reset   (this file is applied), or paste into
+--                  Studio at http://127.0.0.1:54323 → SQL editor.
+--   Cloud        : paste into the SQL editor in the dashboard.
+--   Self-hosted  : psql "$SUPABASE_DB_URL" -f <this snippet>
+--
+-- Replace the email, then verify:
+--   select u.email, r.role from auth.users u
+--     join public.user_roles r on r.user_id = u.id;
+--
+-- To create a super_admin instead (SaaS mode), change 'admin' to 'super_admin'.
+-- ---------------------------------------------------------------------------
+
+-- update public.user_roles r
+--    set role = 'admin', granted_at = now()
+--   from auth.users u
+--  where u.id = r.user_id
+--    and u.email = 'you@example.com';
