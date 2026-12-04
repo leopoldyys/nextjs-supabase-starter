@@ -102,6 +102,12 @@ The script refuses a non-empty directory unless `--force` is passed, and never
 deletes anything. If it exits non-zero, read the message and fix the cause —
 do not re-run with `--force` to get past a complaint.
 
+The template pre-approves the two dependencies that need install scripts
+(`esbuild`, `workerd`) in `pnpm-workspace.yaml`, so `pnpm install` runs them
+without prompting. **Do not run `pnpm approve-builds`** — it is interactive and
+will hang. If the script reports a warning about ignored build scripts, a new
+dependency arrived with one; add it to `pnpm-workspace.yaml` instead.
+
 After it completes, confirm the files that matter exist:
 
 ```bash

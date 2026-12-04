@@ -1,0 +1,16 @@
+# pnpm 10 will not run a dependency's install script unless the package is
+# approved, and an unapproved script is only a warning at install time — the
+# real failure surfaces much later, as a build error in whichever target needed
+# the binary that was never fetched.
+#
+# esbuild and workerd both obtain a platform binary through postinstall. They
+# are approved here so `pnpm install` is quiet and deterministic, and so neither
+# the scaffold nor a CI job ever has to answer the interactive
+# `pnpm approve-builds` prompt.
+#
+# pnpm 10 reads this from pnpm-workspace.yaml — not from .npmrc, not from the
+# "pnpm" field of package.json. The Dockerfile copies its config files
+# explicitly, so anything added here must be added there too.
+allowBuilds:
+  esbuild: true
+  workerd: true

@@ -21,9 +21,9 @@
  * Exit: 0 success, 1 failure, 2 usage.
  */
 
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
-import { dirname, join, relative, resolve, sep } from "node:path";
+import { dirname, join, parse, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -203,9 +203,26 @@ function fail(message, hint) {
   process.exit(1);
 }
 
+/**
+ * True when `child` is `parent` or lives beneath it.
+ *
+ * Windows: two paths on different drives share no relative path, and
+ * `relative()` signals that by returning an absolute path. That is "not
+ * inside", not "inside" — getting this backwards makes the skill refuse to
+ * scaffold from a skill checkout on C: into a project on E:.
+ */
 function isInside(child, parent) {
-  const rel = relative(parent, child);
-  return rel === "" || (!rel.startsWith("..") && !rel.includes(`..${sep}`));
+  const target = resolve(child);
+  const base = resolve(parent);
+
+  // Compare roots up front so the cross-drive case is stated outright rather
+  // than inferred from relative()'s return shape.
+  if (parse(target).root.toLowerCase() !== parse(base).root.toLowerCase()) return false;
+
+  const rel = relative(base, target);
+  // ".." and "..\x" are outside. "..foo" is a sibling that merely starts with
+  // dots, so match ".." as a whole segment, never as a prefix.
+  return rel === "" || (rel !== ".." && !rel.startsWith(`..${sep}`));
 }
 
 function ensureNodeVersion() {
@@ -478,6 +495,9 @@ if (existsSync(envExample) && !existsSync(envLocal)) {
 
 /* ---- install ------------------------------------------------------------ */
 
+/** Non-fatal findings. Reported alongside `problems`, but never fail the run. */
+const warnings = [];
+
 let installed = false;
 if (args.install) {
   const version = pnpmVersion();
@@ -489,10 +509,24 @@ if (args.install) {
   } else {
     const result = spawnSync("pnpm", ["install"], {
       cwd: targetDir,
+      // Piped under --json so the output can be inspected; inherited otherwise,
+      // because watching the install is the only feedback a human gets.
       stdio: args.json ? "pipe" : "inherit",
       shell: true,
+      encoding: "utf8",
     });
     installed = result.status === 0;
+
+    // pnpm 10 refuses to run dependency build scripts it has not approved.
+    // The template pre-approves what it needs, so this firing means a new
+    // dependency arrived with a script — worth surfacing, not worth failing.
+    const output = `${result.stdout ?? ""}${result.stderr ?? ""}`;
+    if (/Ignored build scripts:/i.test(output)) {
+      warnings.push(
+        "pnpm skipped dependency build scripts. If a target fails to build, run `pnpm approve-builds` in the new directory.",
+      );
+    }
+
     if (!installed) {
       process.stderr.write("warn   pnpm install failed; run it manually in the new directory.\n");
     }
@@ -503,15 +537,23 @@ if (args.install) {
 
 let gitInitialised = false;
 if (args.git) {
-  const git = spawnSync("git", ["init"], { cwd: targetDir, stdio: "pipe", shell: true });
+  // No `shell: true` here. git is a real executable, and with a shell Node
+  // joins argv unquoted — so a project name with a space ("Acme App") turned
+  // the commit message into extra pathspecs and the commit failed silently.
+  const git = spawnSync("git", ["init"], { cwd: targetDir, stdio: "pipe" });
   if (git.status === 0) {
     gitInitialised = true;
-    spawnSync("git", ["add", "-A"], { cwd: targetDir, stdio: "pipe", shell: true });
-    spawnSync(
+    spawnSync("git", ["add", "-A"], { cwd: targetDir, stdio: "pipe" });
+    const commit = spawnSync(
       "git",
       ["commit", "-q", "-m", `chore: scaffold ${args.name} with nextjs-supabase-starter`],
-      { cwd: targetDir, stdio: "pipe", shell: true },
+      { cwd: targetDir, stdio: "pipe", encoding: "utf8" },
     );
+    if (commit.status !== 0) {
+      // Usually a missing user.name/user.email on a fresh machine.
+      const detail = (commit.stderr ?? "").trim().split("\n").find(Boolean) ?? "unknown error";
+      warnings.push(`git commit failed (${detail}). The repository is initialised but has no commit.`);
+    }
   }
 }
 
@@ -584,6 +626,7 @@ if (args.json) {
         saas: args.saas,
         installed,
         git: gitInitialised,
+        warnings,
         problems,
       },
       null,
@@ -598,6 +641,11 @@ if (args.json) {
   process.stdout.write(`  saas        ${args.saas ? "yes" : "no"}\n`);
   process.stdout.write(`  install     ${installed ? "done" : "skipped"}\n`);
   process.stdout.write(`  git         ${gitInitialised ? "initialised" : "skipped"}\n`);
+
+  if (warnings.length > 0) {
+    process.stdout.write("\nWarnings:\n");
+    for (const warning of warnings) process.stdout.write(`  - ${warning}\n`);
+  }
 
   if (problems.length > 0) {
     process.stdout.write("\nProblems:\n");

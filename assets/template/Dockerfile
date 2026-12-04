@@ -17,7 +17,10 @@ WORKDIR /app
 
 # ---- dependencies ----------------------------------------------------------
 FROM base AS deps
-COPY package.json pnpm-lock.yaml .npmrc ./
+# pnpm-workspace.yaml carries the build approvals (esbuild, workerd). Without it
+# in this stage, `pnpm install` skips those postinstalls and the build fails
+# later with a missing-binary error that points at the wrong place.
+COPY package.json pnpm-lock.yaml .npmrc pnpm-workspace.yaml ./
 RUN --mount=type=cache,id=pnpm,target=/root/.local/share/pnpm/store \
     pnpm install --frozen-lockfile
 
